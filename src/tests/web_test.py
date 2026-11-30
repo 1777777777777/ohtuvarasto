@@ -64,6 +64,22 @@ def test_renders_stock_controls_and_serves_stylesheet(client):
     assert response.mimetype == "text/css"
 
 
+def test_inventory_has_a_fixed_size_and_truncates_overflow(client):
+    long_name = "x" * 100
+    max_capacity = str(2**53 - 1)
+    create_warehouse(client, long_name, max_capacity)
+
+    page = client.get("/").text
+    assert "<colgroup>" in page
+    assert f'title="{long_name}"' in page
+    assert f'title="{max_capacity}"' in page
+
+    css = client.get("/static/warehouses.css").text
+    assert "table-layout: fixed" in css
+    assert "text-overflow: ellipsis" in css
+    assert "white-space: nowrap" in css
+
+
 def test_adds_and_removes_stock_and_saves_it_across_restarts(
     client, database_path,
 ):

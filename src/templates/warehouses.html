@@ -21,22 +21,32 @@
 
     <div class="inventory" role="region" aria-label="Warehouse inventory" tabindex="0">
       <table aria-label="Warehouse stock">
+        <colgroup>
+          <col class="warehouse">
+          <col class="number">
+          <col class="number">
+          <col class="number">
+          <col class="adjust">
+          <col class="delete">
+        </colgroup>
         <thead>
           <tr>
             <th scope="col">Warehouse</th>
             <th scope="col">In stock</th>
             <th scope="col">Capacity</th>
             <th scope="col">Free space</th>
-            <th scope="col" colspan="2">Actions</th>
+            <th scope="col">Adjust stock</th>
+            <th scope="col">Delete</th>
           </tr>
         </thead>
         <tbody>
           {% for warehouse in warehouses %}
+          {% set free_space = warehouse.capacity - warehouse.stock %}
           <tr>
-            <th scope="row">{{ warehouse.name }}</th>
-            <td class="number">{{ warehouse.stock }}</td>
-            <td class="number">{{ warehouse.capacity }}</td>
-            <td class="number">{{ warehouse.capacity - warehouse.stock }}</td>
+            <th scope="row" title="{{ warehouse.name }}">{{ warehouse.name }}</th>
+            <td class="number" title="{{ warehouse.stock }}">{{ warehouse.stock }}</td>
+            <td class="number" title="{{ warehouse.capacity }}">{{ warehouse.capacity }}</td>
+            <td class="number" title="{{ free_space }}">{{ free_space }}</td>
             <td>
               <form method="post" action="{{ url_for('.change_stock', warehouse_id=warehouse.id) }}">
                 <input type="hidden" name="form_token" value="{{ form_token }}">

@@ -19,27 +19,36 @@ body {
 }
 
 table {
+  width: 100%;
+  min-width: 760px;
+  table-layout: fixed;
   border-collapse: collapse;
 }
+
+col.warehouse { width: 24%; }
+col.number { width: 11%; }
+col.adjust { width: 30%; }
+col.delete { width: 13%; }
 
 th, td {
   padding: 4px 8px;
   border: 1px solid #a4aab0;
   text-align: left;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 thead {
   background: #dce5ee;
-  white-space: nowrap;
 }
 
 th[scope="row"] {
-  max-width: 18em;
-  overflow-wrap: anywhere;
   font-weight: normal;
 }
 
 .number {
+  direction: rtl;
   text-align: right;
 }
 
