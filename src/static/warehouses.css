@@ -1,0 +1,52 @@
+body {
+  margin: 12px;
+  background: #fff;
+  color: #111;
+  font: 13px/1.4 Arial, Helvetica, sans-serif;
+}
+
+.create p {
+  margin: 0 0 12px;
+}
+
+.create label {
+  display: inline-block;
+  margin: 0 8px 4px 0;
+}
+
+.inventory {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 4px 8px;
+  border: 1px solid #a4aab0;
+  text-align: left;
+}
+
+thead {
+  background: #dce5ee;
+  white-space: nowrap;
+}
+
+th[scope="row"] {
+  max-width: 18em;
+  overflow-wrap: anywhere;
+  font-weight: normal;
+}
+
+.number {
+  text-align: right;
+}
+
+td form {
+  white-space: nowrap;
+}
+
+[role="alert"] {
+  color: #900;
+}
