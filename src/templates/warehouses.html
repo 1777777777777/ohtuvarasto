@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Warehouses</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='warehouses.css') }}">
+</head>
+<body>
+  <main>
+    {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+
+    <form class="create" method="post" action="{{ url_for('.create_warehouse') }}" aria-label="Create warehouse">
+      <input type="hidden" name="form_token" value="{{ form_token }}">
+      <p>
+        <label>Name: <input name="name" required maxlength="{{ max_name_length }}"></label>
+        <label>Capacity: <input name="capacity" size="6" inputmode="numeric" pattern="[0-9]+" required></label>
+        <input type="submit" value="Create warehouse">
+      </p>
+    </form>
+
+    <div class="inventory" role="region" aria-label="Warehouse inventory" tabindex="0">
+      <table aria-label="Warehouse stock">
+        <colgroup>
+          <col class="warehouse">
+          <col class="number">
+          <col class="number">
+          <col class="number">
+          <col class="adjust">
+          <col class="delete">
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">Warehouse</th>
+            <th scope="col">In stock</th>
+            <th scope="col">Capacity</th>
+            <th scope="col">Free space</th>
+            <th scope="col">Adjust stock</th>
+            <th scope="col">Delete</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for warehouse in warehouses %}
+          {% set free_space = warehouse.capacity - warehouse.stock %}
+          <tr>
+            <th scope="row" title="{{ warehouse.name }}">{{ warehouse.name }}</th>
+            <td class="number" title="{{ warehouse.stock }}">{{ warehouse.stock }}</td>
+            <td class="number" title="{{ warehouse.capacity }}">{{ warehouse.capacity }}</td>
+            <td class="number" title="{{ free_space }}">{{ free_space }}</td>
+            <td>
+              <form method="post" action="{{ url_for('.change_stock', warehouse_id=warehouse.id) }}">
+                <input type="hidden" name="form_token" value="{{ form_token }}">
+                <label>Qty: <input name="quantity" size="5" inputmode="numeric"
+                                   pattern="[0-9]+" required
+                                   aria-label="Quantity for {{ warehouse.name }}"></label>
+                <button type="submit" name="action" value="add">Add</button>
+                <button type="submit" name="action" value="remove">Remove</button>
+              </form>
+            </td>
+            <td>
+              <form method="post" action="{{ url_for('.delete_warehouse', warehouse_id=warehouse.id) }}">
+                <input type="hidden" name="form_token" value="{{ form_token }}">
+                <input type="submit" value="Delete" aria-label="Delete {{ warehouse.name }}">
+              </form>
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="6">No warehouses yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

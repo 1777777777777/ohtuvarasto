@@ -1,0 +1,61 @@
+body {
+  margin: 12px;
+  background: #fff;
+  color: #111;
+  font: 13px/1.4 Arial, Helvetica, sans-serif;
+}
+
+.create p {
+  margin: 0 0 12px;
+}
+
+.create label {
+  display: inline-block;
+  margin: 0 8px 4px 0;
+}
+
+.inventory {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 760px;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+col.warehouse { width: 24%; }
+col.number { width: 11%; }
+col.adjust { width: 30%; }
+col.delete { width: 13%; }
+
+th, td {
+  padding: 4px 8px;
+  border: 1px solid #a4aab0;
+  text-align: left;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+thead {
+  background: #dce5ee;
+}
+
+th[scope="row"] {
+  font-weight: normal;
+}
+
+.number {
+  direction: rtl;
+  text-align: right;
+}
+
+td form {
+  white-space: nowrap;
+}
+
+[role="alert"] {
+  color: #900;
+}
